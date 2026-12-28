@@ -12,6 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         using: function () {
             Route::domain(config('app.api_domain'))->middleware('api')->name('api.')->group(function(){
                 Route::prefix('/')->group(__DIR__.'/../routes/api.php');
+                Route::prefix('/v1')->group(__DIR__.'/../routes/api_v1.php');
             });
 
             Route::prefix('/')->middleware('web')->group(__DIR__.'/../routes/web.php');
