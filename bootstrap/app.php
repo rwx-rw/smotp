@@ -10,7 +10,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         commands: __DIR__.'/../routes/console.php',
         using: function () {
-            Route::domain(config('app.api_domain'))->middleware('api')->name('api.')->group(function(){
+            Route::domain(config('app.api_domain'))->middleware('api')->name('api.')->group(function () {
                 Route::prefix('/')->group(__DIR__.'/../routes/api.php');
                 Route::prefix('/v1')->group(__DIR__.'/../routes/api_v1.php');
             });
@@ -23,6 +23,6 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+            fn (Request $request) => (str_contains($request->url(), app()->isLocal() ? 'http://api.' : 'https://api.')) || $request->expectsJson(),
         );
     })->create();
