@@ -1,8 +1,31 @@
 <?php
 
+use App\Http\Controllers\Api\V1\User\PermissionController;
+use App\Http\Controllers\Api\V1\User\RoleController;
 use App\Modules\ApiResponse\Facades\ApiResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return ApiResponse::withMessage('hello world')->send();
+});
+
+Route::prefix('user')->group(function(){
+    Route::prefix('permission')->controller(PermissionController::class)->group(function(){
+        Route::get('/','index');
+        Route::get('/list','list');
+        Route::get('/{permission}','show');
+        Route::post('/','store');
+        Route::put('/{permission}','update');
+        Route::delete('/{permission}','destroy');
+    });
+
+    Route::prefix('role')->controller(RoleController::class)->group(function(){
+        Route::get('/','index');
+        Route::get('/list','list');
+        Route::get('/{role}','show');
+        Route::post('/','store');
+        Route::put('/{role}','update');
+        Route::put('/{role}/permissions','updatePermissions');
+        Route::delete('/{role}','destroy');
+    });
 });

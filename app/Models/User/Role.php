@@ -12,4 +12,9 @@ class Role extends Model
 {
     /** @use HasFactory<\Database\Factories\User\RoleFactory> */
     use HasFactory,HasUuids;
+
+    public function permissions()
+    {
+        return $this->belongsToMany(Permission::class);
+    }
 }
