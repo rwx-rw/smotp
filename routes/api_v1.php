@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\User\PermissionController;
 use App\Http\Controllers\Api\V1\User\RoleController;
+use App\Http\Controllers\Api\V1\User\UserController;
 use App\Modules\ApiResponse\Facades\ApiResponse;
 use Illuminate\Support\Facades\Route;
 
@@ -27,5 +28,12 @@ Route::prefix('user')->group(function(){
         Route::put('/{role}','update');
         Route::put('/{role}/permissions','updatePermissions');
         Route::delete('/{role}','destroy');
+    });
+
+        Route::prefix('/')->controller(UserController::class)->group(function(){
+        Route::get('/','index');
+        Route::get('/{user}','show');
+        Route::post('/','store');
+        Route::put('/{user}/roles','updateRoles');
     });
 });

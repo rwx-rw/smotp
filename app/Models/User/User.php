@@ -29,4 +29,9 @@ class User extends Authenticatable
             'phone_verified_at' => 'datetime',
         ];
     }
+
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class);
+    }
 }
