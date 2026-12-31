@@ -5,6 +5,7 @@ namespace App\Services\Auth;
 use App\Enums\V1\Auth\VerificationActionType;
 use App\Models\User\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 
 class AuthService
@@ -144,5 +145,14 @@ class AuthService
         ];
 
         return (User::create($data))->createApiToken('Access Token');
+    }
+
+    public function loginUser(string $phone): bool|string
+    {
+        if(!Auth::loginUsingId(User::query()->select('id')->where('phone',$phone)->first()->id)){
+            return false;
+        }
+
+        return (Auth::user())->createApiToken('Access Token');
     }
 }

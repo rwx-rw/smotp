@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\V1\Auth\CheckUserController;
+use App\Http\Controllers\Api\V1\Auth\GetMeController;
+use App\Http\Controllers\Api\V1\Auth\LoginController;
 use App\Http\Controllers\Api\V1\Auth\RegisterController;
 use App\Http\Controllers\Api\V1\Auth\Verification\SendController;
 use App\Http\Controllers\Api\V1\Auth\Verification\VerifyController;
@@ -46,6 +48,8 @@ Route::prefix('user')->group(function(){
 Route::prefix('auth')->group(function(){
     Route::post('check-user',CheckUserController::class);
     Route::post('/register',RegisterController::class);
+    Route::post('/login',LoginController::class);
+    Route::middleware('auth:sanctum')->get('/getme',GetMeController::class);
 
     Route::prefix('verification')->group(function(){
         Route::post('send',SendController::class);
