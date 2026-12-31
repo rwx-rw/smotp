@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Auth\CheckUserController;
+use App\Http\Controllers\Api\V1\Auth\RegisterController;
+use App\Http\Controllers\Api\V1\Auth\Verification\SendController;
+use App\Http\Controllers\Api\V1\Auth\Verification\VerifyController;
 use App\Http\Controllers\Api\V1\User\PermissionController;
 use App\Http\Controllers\Api\V1\User\RoleController;
 use App\Http\Controllers\Api\V1\User\UserController;
@@ -35,5 +39,16 @@ Route::prefix('user')->group(function(){
         Route::get('/{user}','show');
         Route::post('/','store');
         Route::put('/{user}/roles','updateRoles');
+    });
+});
+
+
+Route::prefix('auth')->group(function(){
+    Route::post('check-user',CheckUserController::class);
+    Route::post('/register',RegisterController::class);
+
+    Route::prefix('verification')->group(function(){
+        Route::post('send',SendController::class);
+        Route::post('verify',VerifyController::class);
     });
 });
